@@ -1,0 +1,43 @@
+{% extends 'hod_template/base_template.html' %}
+{% block page_title %}
+<i class="nav-icon fas fa-book"></i> Сынып қосу <a href="/manage_course" class="btn btn-success">Сыныптар тізімі</a>
+{% endblock page_title %}
+{% block main_content %}
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-primary">
+          <div class="card-header">
+            <h3 class="card-title">Сынып қосу</h3>
+          </div>
+          <form role="form" action="/add_course_save" method="post">
+            {% csrf_token %}
+            <div class="card-body">
+              <div class="form-group">
+                <label>Сынып аты:</label>
+                <input required type="text" class="form-control" name="course" placeholder="Аты">
+              </div>
+              <div class="form-group">
+                {% if messages %}
+                {% for message in messages %}
+                {% if message.tags == 'error' %}
+                <div class="alert alert-danger" style="margin-top:10px">{{ message }}</div>
+                {% endif %}
+                {% if message.tags == 'success' %}
+                <div class="alert alert-success" style="margin-top:10px">{{ message }}</div>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+              </div>
+            </div>
+            <div class="card-footer">
+              <button type="submit" class="btn btn-primary btn-block">Сынып қосу</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock main_content %}
